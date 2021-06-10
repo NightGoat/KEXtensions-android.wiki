@@ -1,5 +1,5 @@
 * [Boolean](https://github.com/NightGoat/KEXtentions/wiki/Boolean)
-* Collections
+* [Collections](https://github.com/NightGoat/KEXtentions/wiki/Collections)
 * Date
 * Double
 * High order functions
