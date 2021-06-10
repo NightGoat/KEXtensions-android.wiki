@@ -6,5 +6,4 @@
 * [Int](https://github.com/NightGoat/KEXtentions/wiki/Int)
 * [Other](https://github.com/NightGoat/KEXtentions/wiki/Other)
 * [String](https://github.com/NightGoat/KEXtentions/wiki/String)
-* [Throwable](https://github.com/NightGoat/KEXtentions/wiki/Throwable)
 * [Android](https://github.com/NightGoat/KEXtentions/wiki/Android)
