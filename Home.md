@@ -1,10 +1,10 @@
 * [Boolean](https://github.com/NightGoat/KEXtentions/wiki/Boolean)
 * [Collections](https://github.com/NightGoat/KEXtentions/wiki/Collections)
-* Date
-* Double
-* High order functions
-* Int
-* Other
-* String
-* Throwable
-* Android
+* [Date](https://github.com/NightGoat/KEXtentions/wiki/Date)
+* [Double](https://github.com/NightGoat/KEXtentions/wiki/Double)
+* [High order functions](https://github.com/NightGoat/KEXtentions/wiki/HightOrderFunctions)
+* [Int](https://github.com/NightGoat/KEXtentions/wiki/Int)
+* [Other](https://github.com/NightGoat/KEXtentions/wiki/Other)
+* [String](https://github.com/NightGoat/KEXtentions/wiki/String)
+* [Throwable](https://github.com/NightGoat/KEXtentions/wiki/Throwable)
+* [Android](https://github.com/NightGoat/KEXtentions/wiki/Android)
