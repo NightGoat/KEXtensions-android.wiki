@@ -5,7 +5,9 @@ fun String.orIfEmpty(input: () -> String): String {
 }
 ```
 
-`fun String?.toDoubleOrZero() = this?.toDoubleOrNull() ?: 0.0`
+```
+fun String?.toDoubleOrZero() = this?.toDoubleOrNull() ?: 0.0
+```
 
 ```
 fun String?.toDoubleOrDefault(defaultValue: Double): Double {
@@ -13,7 +15,9 @@ fun String?.toDoubleOrDefault(defaultValue: Double): Double {
 }
 ```
 
-`fun String?.toIntOrZero() = this?.toIntOrNull() ?: 0`
+```
+fun String?.toIntOrZero() = this?.toIntOrNull() ?: 0
+```
 
 ```
 fun String?.toIntOrDefault(defaultValue: Int): Int {
@@ -21,7 +25,9 @@ fun String?.toIntOrDefault(defaultValue: Int): Int {
 }
 ```
 
-`fun String?.toLongOrZero() = this?.toLongOrNull() ?: 0L`
+```
+fun String?.toLongOrZero() = this?.toLongOrNull() ?: 0L
+```
 
 ```
 fun String?.toLongOrDefault(defaultValue: Long): Long {
@@ -29,15 +35,25 @@ fun String?.toLongOrDefault(defaultValue: Long): Long {
 }
 ```
 
-`fun String.trimZeros() = this.trimStart('0')`
+```
+fun String.trimZeros() = this.trimStart('0')
+```
 
-`fun String?.orZero() = this ?: "0"`
+```
+fun String?.orZero() = this ?: "0"
+```
 
-`fun String.takeIfNotEmpty() = this.takeIf { it.isNotEmpty() }`
+```
+fun String.takeIfNotEmpty() = this.takeIf { it.isNotEmpty() }
+```
 
-`fun String.takeIfEmpty() = this.takeIf { it.isEmpty() }`
+```
+fun String.takeIfEmpty() = this.takeIf { it.isEmpty() }
+```
 
-`fun String?.isWhiteSpace() = this?.all { it.isWhitespace() } == true`
+```
+fun String?.isWhiteSpace() = this?.all { it.isWhitespace() } == true
+```
 
 ```
 /**
@@ -77,4 +93,62 @@ inline fun <reified T : Enum<*>> String.enumValueOrNull(): T? =
  * */
 inline fun <reified T : Enum<*>> String.enumValueOrDefault(default: T): T =
     T::class.java.enumConstants.firstOrNull { it.name == this } ?: default
+```
+
+```
+fun String.isEmail(): Boolean {
+    val pattern = Patterns.EMAIL_ADDRESS ?: Pattern.compile(
+        "[a-zA-Z0-9\\+\\.\\_\\%\\-\\+]{1,256}" +
+                "\\@" +
+                "[a-zA-Z0-9][a-zA-Z0-9\\-]{0,64}" +
+                "(" +
+                "\\." +
+                "[a-zA-Z0-9][a-zA-Z0-9\\-]{0,25}" +
+                ")+"
+    )
+    return isMatchesRegex(pattern)
+}
+```
+
+```
+fun String.isPhone(): Boolean {
+    val pattern = Patterns.PHONE ?: Pattern.compile(
+        "(\\+[0-9]+[\\- \\.]*)?"
+                + "(\\([0-9]+\\)[\\- \\.]*)?"
+                + "([0-9][0-9\\- \\.]+[0-9])"
+    )
+
+    return isMatchesRegex(pattern)
+}
+```
+
+```
+fun String.isIPAddress(): Boolean {
+    val ipAddressPatternString =
+        ("((25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9])\\.(25[0-5]|2[0-4]"
+                + "[0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1]"
+                + "[0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}"
+                + "|[1-9][0-9]|[0-9]))")
+    val ipAddressPattern = Pattern.compile(ipAddressPatternString)
+    val pattern = Patterns.IP_ADDRESS ?: ipAddressPattern
+    return isMatchesRegex(pattern)
+}
+```
+
+```
+fun String.isMatchesRegex(regex: String): Boolean {
+    return regex.toRegex().matches(this)
+}
+```
+
+```
+fun String.isMatchesRegex(regex: Pattern): Boolean {
+    return regex.toRegex().matches(this)
+}
+```
+
+```
+fun String.isMatchesRegex(regex: Regex): Boolean {
+    return regex.matches(this)
+}
 ```
